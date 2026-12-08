@@ -256,9 +256,10 @@ function createStudioTextures() {
 
 interface FlyOverFilmProps {
   compact?: boolean;
+  chromeless?: boolean;
 }
 
-export function FlyOverFilm({ compact = false }: FlyOverFilmProps) {
+export function FlyOverFilm({ compact = false, chromeless = false }: FlyOverFilmProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -572,13 +573,14 @@ export function FlyOverFilm({ compact = false }: FlyOverFilmProps) {
       </div>
 
       {/* Deterministic Playback & Stills Controls */}
-      <div
-        className={
-          compact
-            ? "flex flex-col gap-2.5 rounded-2xl border border-[var(--border-hairline)] bg-[#f9fbfb] px-4 py-3"
-            : "studio-card flex flex-col gap-4 p-5 sm:p-6"
-        }
-      >
+      {!chromeless && (
+        <div
+          className={
+            compact
+              ? "flex flex-col gap-2.5 rounded-2xl border border-[var(--border-hairline)] bg-[#f9fbfb] px-4 py-3"
+              : "studio-card flex flex-col gap-4 p-5 sm:p-6"
+          }
+        >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <button
@@ -652,6 +654,7 @@ export function FlyOverFilm({ compact = false }: FlyOverFilmProps) {
           ))}
         </div>
       </div>
+      )}
     </div>
   );
 }

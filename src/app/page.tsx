@@ -1,4 +1,3 @@
-import Link from "next/link";
 import {
   Palette,
   Layout,
@@ -15,6 +14,8 @@ import { Navbar } from "@/components/Navbar";
 import { BrandMark } from "@/components/BrandMark";
 import { AutomationWorkbench } from "@/components/AutomationWorkbench";
 import { CinemaSection } from "@/components/CinemaSection";
+import { FlyOverFilm } from "@/components/FlyOverFilm";
+import { Footer } from "@/components/Footer";
 import { ProjectBriefForm } from "@/components/ProjectBriefForm";
 import { BLUEPRINT_CASES, TIMELINE_ERAS } from "@/data/portfolio";
 
@@ -30,85 +31,84 @@ export default function HomePage() {
         <CinemaSection tiltStrength={5} maxBlur={2.5} className="py-10 sm:py-14 lg:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="studio-hero-card p-6 sm:p-10 lg:p-14">
-              <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-                <div className="lg:col-span-6">
-                  <div
-                    data-layer="hero-badge"
-                    className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-[#f9fbfb] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] ring-1 ring-[var(--border-hairline)]"
+              <div className="mx-auto max-w-3xl text-center">
+                <div
+                  data-layer="hero-badge"
+                  className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-[#f9fbfb] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] ring-1 ring-[var(--border-hairline)]"
+                >
+                  <BrandMark size={21} />
+                  <span className="font-mono text-[var(--ink-primary)]">2008–Present</span>
+                  <span>Brand, UI/UX, Web & AI Systems</span>
+                </div>
+
+                <h1 className="text-4xl font-medium tracking-[-0.03em] text-[var(--ink-primary)] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.04]">
+                  Eighteen years of craft,{" "}
+                  <span className="font-serif italic font-normal text-[var(--ink-muted)]">
+                    automated to never miss.
+                  </span>
+                </h1>
+
+                <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
+                  Started in brand identity in 2008, evolved through UI/UX systems and custom
+                  WordPress, and now shipping Next.js websites with AI-assisted engineering paired
+                  with 24/7 AI Voice Receptionists and Missed-Call Text-Back.
+                </p>
+
+                {/* Hero CTA + 4 small 32px logo tiles */}
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                  <a
+                    data-layer="hero-cta"
+                    href="#contact"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--ink-primary)] px-6 py-3 text-sm font-medium text-white shadow-[0_10px_24px_rgba(26,33,51,0.18)] transition-transform duration-300 hover:-translate-y-0.5"
                   >
-                    <BrandMark size={21} />
-                    <span className="font-mono text-[var(--ink-primary)]">2008–Present</span>
-                    <span>Brand, UI/UX, Web & AI Systems</span>
-                  </div>
+                    Start a project brief
+                  </a>
 
-                  <h1 className="text-4xl font-medium tracking-[-0.03em] text-[var(--ink-primary)] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.04]">
-                    Eighteen years of craft,{" "}
-                    <span className="font-serif italic font-normal text-[var(--ink-muted)]">
-                      automated to never miss.
-                    </span>
-                  </h1>
-
-                  <p className="mt-5 max-w-prose text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg">
-                    Started in brand identity in 2008, evolved through UI/UX systems and custom
-                    WordPress, and now shipping Next.js websites with AI-assisted engineering paired
-                    with 24/7 AI Voice Receptionists and Missed-Call Text-Back.
-                  </p>
-
-                  {/* Hero CTA + 4 small 32px logo tiles beside the button */}
-                  <div className="mt-8 flex flex-wrap items-center gap-4">
-                    <a
-                      data-layer="hero-cta"
-                      href="#contact"
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--ink-primary)] px-6 py-3 text-sm font-medium text-white shadow-[0_10px_24px_rgba(26,33,51,0.18)] transition-transform duration-300 hover:-translate-y-0.5"
-                    >
-                      Start a project brief
-                    </a>
-
-                    <div className="flex items-center gap-2" aria-label="Brand tile marks">
-                      {[1, 2, 3, 4].map((tile) => (
-                        <div
-                          key={tile}
-                          data-layer={`hero-tile-${tile}`}
-                          className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white shadow-[0_6px_14px_rgba(26,33,51,0.10)] ring-1 ring-[var(--border-hairline)] transition-transform duration-300 hover:-translate-y-1"
-                        >
-                          <BrandMark size={20} />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Floating Hero Chips */}
-                  <div className="mt-8 flex flex-wrap items-center gap-2.5">
-                    <span
-                      data-layer="hero-chip-1"
-                      className="studio-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-transform duration-300 hover:-translate-y-0.5"
-                    >
-                      <PhoneCall
-                        size={14}
-                        weight="duotone"
-                        className="text-[var(--accent-signal)]"
-                        aria-hidden="true"
-                      />
-                      420ms AI Voice Receptionist
-                    </span>
-                    <span
-                      data-layer="hero-chip-2"
-                      className="studio-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-transform duration-300 hover:-translate-y-0.5"
-                    >
-                      <ChatTeardropText
-                        size={14}
-                        weight="duotone"
-                        className="text-[var(--accent-signal)]"
-                        aria-hidden="true"
-                      />
-                      11s Missed-Call Text-Back
-                    </span>
+                  <div className="flex items-center gap-2" aria-label="Brand tile marks">
+                    {[1, 2, 3, 4].map((tile) => (
+                      <div
+                        key={tile}
+                        data-layer={`hero-tile-${tile}`}
+                        className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white shadow-[0_6px_14px_rgba(26,33,51,0.10)] ring-1 ring-[var(--border-hairline)] transition-transform duration-300 hover:-translate-y-1"
+                      >
+                        <BrandMark size={20} />
+                      </div>
+                    ))}
                   </div>
                 </div>
 
-                <div className="lg:col-span-6">
-                  <AutomationWorkbench />
+                {/* Floating Hero Chips */}
+                <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+                  <span
+                    data-layer="hero-chip-1"
+                    className="studio-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-transform duration-300 hover:-translate-y-0.5"
+                  >
+                    <PhoneCall
+                      size={14}
+                      weight="duotone"
+                      className="text-[var(--accent-signal)]"
+                      aria-hidden="true"
+                    />
+                    420ms AI Voice Receptionist
+                  </span>
+                  <span
+                    data-layer="hero-chip-2"
+                    className="studio-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-transform duration-300 hover:-translate-y-0.5"
+                  >
+                    <ChatTeardropText
+                      size={14}
+                      weight="duotone"
+                      className="text-[var(--accent-signal)]"
+                      aria-hidden="true"
+                    />
+                    11s Missed-Call Text-Back
+                  </span>
                 </div>
+              </div>
+
+              {/* Centered Chromeless 3D Video Flyer */}
+              <div className="mx-auto mt-10 max-w-4xl">
+                <FlyOverFilm compact chromeless />
               </div>
             </div>
           </div>
@@ -331,6 +331,10 @@ export default function HomePage() {
                 </ul>
               </div>
             </div>
+
+            <div className="mt-10">
+              <AutomationWorkbench />
+            </div>
           </div>
         </CinemaSection>
 
@@ -475,25 +479,7 @@ export default function HomePage() {
         </CinemaSection>
       </main>
 
-      <footer
-        data-layer="footer-card"
-        className="border-t border-[var(--border-hairline)] bg-white/70 py-8 text-[var(--ink-secondary)]"
-      >
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-4 text-xs sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2.5">
-            <BrandMark size={18} />
-            <span className="font-medium text-[var(--ink-primary)]">DevOnCrocs</span>
-            <span aria-hidden="true">/</span>
-            <span>Brand Identity, UI/UX, Web & AI Automations (2008–Present)</span>
-          </div>
-          <div className="flex items-center gap-4 font-mono">
-            <Link href="/film/" className="hover:text-[var(--ink-primary)]">
-              Fly-Over Player (/film)
-            </Link>
-            <span>Next.js Static Export</span>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
