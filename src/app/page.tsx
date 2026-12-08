@@ -9,13 +9,12 @@ import {
   GitBranch,
   CheckCircle,
   Code,
-  FilmStrip,
   Quotes,
 } from "@phosphor-icons/react/dist/ssr";
 import { Navbar } from "@/components/Navbar";
 import { BrandMark } from "@/components/BrandMark";
 import { AutomationWorkbench } from "@/components/AutomationWorkbench";
-import { FlyOverFilm } from "@/components/FlyOverFilm";
+import { CinemaSection } from "@/components/CinemaSection";
 import { ProjectBriefForm } from "@/components/ProjectBriefForm";
 import { BLUEPRINT_CASES, TIMELINE_ERAS } from "@/data/portfolio";
 
@@ -23,15 +22,15 @@ const ERA_ICONS = [Palette, Layout, Globe, Lightning];
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col overflow-x-clip">
       <Navbar />
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="py-12 sm:py-16 lg:py-20">
+        <CinemaSection tiltStrength={5} maxBlur={2.5} className="py-10 sm:py-14 lg:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="studio-hero-card p-6 sm:p-10 lg:p-14">
-              <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
                 <div className="lg:col-span-6">
                   <div
                     data-layer="hero-badge"
@@ -60,7 +59,7 @@ export default function HomePage() {
                     <a
                       data-layer="hero-cta"
                       href="#contact"
-                      className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--ink-primary)] px-6 py-3 text-sm font-medium text-white shadow-[0_10px_24px_rgba(26,33,51,0.18)] transition-opacity hover:opacity-90"
+                      className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--ink-primary)] px-6 py-3 text-sm font-medium text-white shadow-[0_10px_24px_rgba(26,33,51,0.18)] transition-transform duration-300 hover:-translate-y-0.5"
                     >
                       Start a project brief
                     </a>
@@ -70,7 +69,7 @@ export default function HomePage() {
                         <div
                           key={tile}
                           data-layer={`hero-tile-${tile}`}
-                          className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white shadow-[0_6px_14px_rgba(26,33,51,0.10)] ring-1 ring-[var(--border-hairline)]"
+                          className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white shadow-[0_6px_14px_rgba(26,33,51,0.10)] ring-1 ring-[var(--border-hairline)] transition-transform duration-300 hover:-translate-y-1"
                         >
                           <BrandMark size={20} />
                         </div>
@@ -82,7 +81,7 @@ export default function HomePage() {
                   <div className="mt-8 flex flex-wrap items-center gap-2.5">
                     <span
                       data-layer="hero-chip-1"
-                      className="studio-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)]"
+                      className="studio-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-transform duration-300 hover:-translate-y-0.5"
                     >
                       <PhoneCall
                         size={14}
@@ -94,7 +93,7 @@ export default function HomePage() {
                     </span>
                     <span
                       data-layer="hero-chip-2"
-                      className="studio-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)]"
+                      className="studio-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-transform duration-300 hover:-translate-y-0.5"
                     >
                       <ChatTeardropText
                         size={14}
@@ -104,26 +103,19 @@ export default function HomePage() {
                       />
                       11s Missed-Call Text-Back
                     </span>
-                    <Link
-                      href="/film/"
-                      className="studio-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink-primary)]"
-                    >
-                      <FilmStrip size={14} weight="duotone" aria-hidden="true" />
-                      Watch 14.5s 3D Fly-Over
-                    </Link>
                   </div>
                 </div>
 
                 <div className="lg:col-span-6">
-                  <FlyOverFilm compact />
+                  <AutomationWorkbench />
                 </div>
               </div>
             </div>
           </div>
-        </section>
+        </CinemaSection>
 
         {/* 2008 - Present Timeline */}
-        <section id="experience" className="py-14 sm:py-20">
+        <CinemaSection id="experience" className="py-14 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <h2 className="text-3xl font-medium tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
@@ -146,7 +138,7 @@ export default function HomePage() {
                   <article
                     key={era.period}
                     data-layer={`era-card-${index + 1}`}
-                    className="studio-card flex flex-col justify-between p-6"
+                    className="studio-card flex flex-col justify-between p-6 transition-transform duration-300 hover:-translate-y-1.5"
                   >
                     <div>
                       <div className="mb-4 flex items-center justify-between">
@@ -187,10 +179,10 @@ export default function HomePage() {
               })}
             </div>
           </div>
-        </section>
+        </CinemaSection>
 
         {/* Services: Web Craft + AI Automations */}
-        <section id="services" className="py-14 sm:py-20">
+        <CinemaSection id="services" className="py-14 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="max-w-2xl">
@@ -223,7 +215,10 @@ export default function HomePage() {
             </div>
 
             <div className="mt-10 grid gap-6 lg:grid-cols-2">
-              <div data-layer="service-web" className="studio-card p-7 sm:p-9">
+              <div
+                data-layer="service-web"
+                className="studio-card p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-9"
+              >
                 <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f2f3f6] text-[var(--ink-primary)]">
                   <Code size={22} weight="duotone" aria-hidden="true" />
                 </div>
@@ -266,7 +261,10 @@ export default function HomePage() {
                 </ul>
               </div>
 
-              <div data-layer="service-ai" className="studio-card p-7 sm:p-9">
+              <div
+                data-layer="service-ai"
+                className="studio-card p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-9"
+              >
                 <div className="mb-5 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f0fdfa] text-[var(--accent-signal)]">
                   <PhoneCall size={22} weight="duotone" aria-hidden="true" />
                 </div>
@@ -333,15 +331,11 @@ export default function HomePage() {
                 </ul>
               </div>
             </div>
-
-            <div className="mt-10">
-              <AutomationWorkbench />
-            </div>
           </div>
-        </section>
+        </CinemaSection>
 
         {/* System Blueprints + Featured Studio Note */}
-        <section id="blueprints" className="py-14 sm:py-20">
+        <CinemaSection id="blueprints" className="py-14 sm:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <h2 className="text-3xl font-medium tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
@@ -356,7 +350,7 @@ export default function HomePage() {
               {BLUEPRINT_CASES.map((item) => (
                 <article
                   key={item.title}
-                  className="studio-card flex flex-col justify-between p-6 sm:p-7"
+                  className="studio-card flex flex-col justify-between p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7"
                 >
                   <div>
                     <span className="font-mono text-xs font-medium text-[var(--ink-muted)]">
@@ -406,37 +400,26 @@ export default function HomePage() {
               data-layer="testimonial-card"
               className="studio-card mt-10 border-[6px] border-white bg-[#f9fbfb] p-7 sm:p-10"
             >
-              <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-                <div className="max-w-3xl">
-                  <Quotes
-                    size={28}
-                    weight="duotone"
-                    className="mb-3 text-[var(--ink-muted)]"
-                    aria-hidden="true"
-                  />
-                  <p className="text-xl font-medium tracking-tight text-[var(--ink-primary)] sm:text-2xl">
-                    &ldquo;Good automation feels invisible to the customer,{" "}
-                    <span className="font-serif italic font-normal text-[var(--ink-muted)]">
-                      and unmistakable on your calendar.&rdquo;
-                    </span>
-                  </p>
-                </div>
-                <div className="shrink-0">
-                  <Link
-                    href="/film/"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[var(--ink-primary)] shadow-xs ring-1 ring-[var(--border-hairline)] transition-colors hover:bg-[#f2f3f6]"
-                  >
-                    <FilmStrip size={16} weight="duotone" aria-hidden="true" />
-                    Preview 3D Fly-Over Film
-                  </Link>
-                </div>
+              <div className="max-w-3xl">
+                <Quotes
+                  size={28}
+                  weight="duotone"
+                  className="mb-3 text-[var(--ink-muted)]"
+                  aria-hidden="true"
+                />
+                <p className="text-xl font-medium tracking-tight text-[var(--ink-primary)] sm:text-2xl">
+                  &ldquo;Good automation feels invisible to the customer,{" "}
+                  <span className="font-serif italic font-normal text-[var(--ink-muted)]">
+                    and unmistakable on your calendar.&rdquo;
+                  </span>
+                </p>
               </div>
             </div>
           </div>
-        </section>
+        </CinemaSection>
 
         {/* Contact / Project Brief */}
-        <section id="contact" className="py-14 sm:py-20">
+        <CinemaSection id="contact" tiltStrength={4} maxBlur={2} className="py-14 sm:py-20">
           <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-start lg:px-8">
             <div className="lg:col-span-5">
               <span className="font-mono text-xs font-medium text-[var(--ink-muted)]">
@@ -489,7 +472,7 @@ export default function HomePage() {
               <ProjectBriefForm />
             </div>
           </div>
-        </section>
+        </CinemaSection>
       </main>
 
       <footer
@@ -505,7 +488,7 @@ export default function HomePage() {
           </div>
           <div className="flex items-center gap-4 font-mono">
             <Link href="/film/" className="hover:text-[var(--ink-primary)]">
-              3D Fly-Over (/film)
+              Fly-Over Player (/film)
             </Link>
             <span>Next.js Static Export</span>
           </div>
