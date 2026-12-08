@@ -257,9 +257,17 @@ function createStudioTextures() {
 interface FlyOverFilmProps {
   compact?: boolean;
   chromeless?: boolean;
+  frameless?: boolean;
+  scrollDriven?: boolean;
 }
 
-export function FlyOverFilm({ compact = false, chromeless = false }: FlyOverFilmProps) {
+export function FlyOverFilm({
+  compact = false,
+  chromeless = false,
+  frameless = false,
+  scrollDriven = false,
+}: FlyOverFilmProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -520,6 +528,37 @@ export function FlyOverFilm({ compact = false, chromeless = false }: FlyOverFilm
   }, [renderFrame]);
 
   useEffect(() => {
+    if (scrollDriven) {
+      let rafId = 0;
+      const updateFromScroll = () => {
+        rafId = 0;
+        const el = containerRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        // Map scroll through the element from 0s (when top enters lower-mid viewport) to 14.5s
+        const progress = clamp((vh * 0.72 - rect.top) / (rect.height + vh * 0.45), 0, 1);
+        const targetTime = progress * DURATION;
+        timeRef.current = targetTime;
+        setTime(targetTime);
+        renderFrame(targetTime);
+      };
+
+      const onScroll = () => {
+        if (!rafId) rafId = requestAnimationFrame(updateFromScroll);
+      };
+
+      updateFromScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+
+      return () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+      };
+    }
+
     playingRef.current = playing;
     if (!playing) {
       if (lastRafRef.current) cancelAnimationFrame(lastRafRef.current);
@@ -542,7 +581,7 @@ export function FlyOverFilm({ compact = false, chromeless = false }: FlyOverFilm
     return () => {
       if (lastRafRef.current) cancelAnimationFrame(lastRafRef.current);
     };
-  }, [playing, renderFrame]);
+  }, [playing, scrollDriven, renderFrame]);
 
   function jumpTo(t: number) {
     setPlaying(false);
@@ -552,12 +591,14 @@ export function FlyOverFilm({ compact = false, chromeless = false }: FlyOverFilm
   }
 
   return (
-    <div className={compact ? "space-y-3" : "space-y-6"}>
+    <div ref={containerRef} className={compact ? "space-y-3" : "space-y-6"}>
       <div
         className={
-          compact
-            ? "overflow-hidden rounded-[28px] border border-[var(--border-hairline)] bg-[#f5f7f9] p-1.5 shadow-[0_24px_60px_-18px_rgba(26,33,51,0.14)]"
-            : "studio-hero-card overflow-hidden p-2 sm:p-3"
+          frameless
+            ? "w-full overflow-hidden"
+            : compact
+              ? "overflow-hidden rounded-[28px] border border-[var(--border-hairline)] bg-[#f5f7f9] p-1.5 shadow-[0_24px_60px_-18px_rgba(26,33,51,0.14)]"
+              : "studio-hero-card overflow-hidden p-2 sm:p-3"
         }
       >
         <canvas
@@ -565,9 +606,11 @@ export function FlyOverFilm({ compact = false, chromeless = false }: FlyOverFilm
           width={WIDTH}
           height={HEIGHT}
           className={
-            compact
-              ? "aspect-[5/4] w-full rounded-[22px] bg-[#f5f7f9]"
-              : "aspect-[5/4] w-full rounded-[30px] bg-[#f5f7f9]"
+            frameless
+              ? "aspect-[5/4] w-full bg-transparent"
+              : compact
+                ? "aspect-[5/4] w-full rounded-[22px] bg-[#f5f7f9]"
+                : "aspect-[5/4] w-full rounded-[30px] bg-[#f5f7f9]"
           }
         />
       </div>
