@@ -37,31 +37,34 @@ export function AutomationWorkbench() {
   }
 
   return (
-    <div className="rounded-2xl border border-[var(--border-subtle)] bg-white shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] px-4 py-3 sm:px-5">
+    <div
+      data-layer="hero-mockup"
+      className="studio-card overflow-hidden bg-white"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-5 py-3.5">
         <div className="flex items-center gap-2">
           <span
             aria-hidden="true"
-            className="h-2.5 w-2.5 rounded-full bg-[var(--accent-signal)]"
+            className="h-2 w-2 rounded-full bg-[var(--accent-signal)]"
           />
-          <span className="font-mono text-xs font-medium text-[var(--text-primary)]">
-            Automation Preview
+          <span className="font-mono text-xs font-medium text-[var(--ink-primary)]">
+            Live Automation Workbench
           </span>
         </div>
         <button
           type="button"
           onClick={handleReplay}
-          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-slate-100"
+          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#f2f3f6] px-3 py-1 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:bg-slate-200/70"
         >
-          <Play size={13} weight="fill" aria-hidden="true" />
-          Replay flow
+          <Play size={12} weight="fill" aria-hidden="true" />
+          Replay
         </button>
       </div>
 
       <div
         role="tablist"
         aria-label="Select automation workflow preview"
-        className="grid grid-cols-3 border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-1.5 gap-1"
+        className="grid grid-cols-3 gap-1 border-b border-[var(--border-hairline)] bg-[#f9fbfb] p-1.5"
       >
         {AUTOMATION_SCENARIOS.map((scenario) => {
           const Icon = SCENARIO_ICONS[scenario.id];
@@ -73,16 +76,16 @@ export function AutomationWorkbench() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => handleSelectScenario(scenario.id)}
-              className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+              className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl px-2.5 py-2 text-xs font-medium transition-all sm:text-sm ${
                 isSelected
-                  ? "bg-white text-[var(--text-primary)] shadow-xs ring-1 ring-[var(--border-subtle)]"
-                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  ? "bg-white text-[var(--ink-primary)] shadow-[0_4px_12px_rgba(26,33,51,0.08)] ring-1 ring-[var(--border-hairline)]"
+                  : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
             >
               <Icon
                 size={16}
                 weight={isSelected ? "duotone" : "regular"}
-                className={isSelected ? "text-[var(--accent-primary)]" : ""}
+                className={isSelected ? "text-[var(--accent-signal)]" : ""}
                 aria-hidden="true"
               />
               <span className="truncate">{scenario.label}</span>
@@ -91,10 +94,10 @@ export function AutomationWorkbench() {
         })}
       </div>
 
-      <div className="p-4 sm:p-5">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[var(--bg-canvas)] px-3 py-2.5 text-xs">
-          <div className="flex items-center gap-2 text-[var(--text-primary)]">
-            <span className="rounded bg-[var(--accent-tint)] px-2 py-0.5 font-mono font-semibold text-[var(--accent-primary)]">
+      <div className="p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#f9fbfb] px-3.5 py-2.5 text-xs ring-1 ring-[var(--border-hairline)]">
+          <div className="flex items-center gap-2 text-[var(--ink-primary)]">
+            <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--ink-primary)] ring-1 ring-[var(--border-hairline)]">
               {activeScenario.badge}
             </span>
             <span className="font-medium">{activeScenario.trigger}</span>
@@ -117,25 +120,25 @@ export function AutomationWorkbench() {
             return (
               <li
                 key={`${activeScenario.id}-${idx}`}
-                className={`rounded-xl border px-3.5 py-2.5 text-sm ${
+                className={`rounded-2xl px-4 py-3 text-sm ring-1 ${
                   isSystem
-                    ? "border-blue-100 bg-[var(--accent-tint)]/55"
-                    : "border-[var(--border-subtle)] bg-white"
+                    ? "bg-[#f9fbfb] ring-[var(--border-hairline)]"
+                    : "bg-white ring-[var(--border-hairline)]"
                 }`}
               >
                 <div className="mb-1 flex items-center justify-between gap-2">
                   <span
-                    className={`font-mono text-xs font-semibold ${
-                      isSystem ? "text-[var(--accent-primary)]" : "text-[var(--text-primary)]"
+                    className={`font-mono text-xs font-medium ${
+                      isSystem ? "text-[var(--accent-signal)]" : "text-[var(--ink-primary)]"
                     }`}
                   >
                     {step.actor}
                   </span>
-                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                  <span className="font-mono text-[11px] text-[var(--ink-muted)]">
                     {step.time}
                   </span>
                 </div>
-                <p className="text-[13px] leading-relaxed text-[var(--text-primary)]">
+                <p className="text-[13px] leading-relaxed text-[var(--ink-primary)]">
                   {step.message}
                 </p>
               </li>
@@ -143,9 +146,9 @@ export function AutomationWorkbench() {
           })}
         </ol>
 
-        <div className="mt-4 flex items-center gap-2 border-t border-[var(--border-subtle)] pt-3 text-xs font-medium text-[var(--accent-signal)]">
+        <div className="mt-4 flex items-center gap-2 border-t border-[var(--border-hairline)] pt-3.5 text-xs font-medium text-[var(--accent-signal)]">
           <CheckCircle size={16} weight="fill" aria-hidden="true" />
-          <span>Outcome: {activeScenario.outcome}</span>
+          <span>{activeScenario.outcome}</span>
         </div>
       </div>
     </div>

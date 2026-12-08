@@ -64,11 +64,14 @@ export function ProjectBriefForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-slate-700/80 bg-slate-900/80 p-5 sm:p-7"
+      className="studio-card p-6 sm:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="brief-name" className="mb-1.5 block text-sm font-medium text-slate-200">
+          <label
+            htmlFor="brief-name"
+            className="mb-1.5 block text-xs font-medium text-[var(--ink-secondary)]"
+          >
             Your name
           </label>
           <input
@@ -79,12 +82,15 @@ export function ProjectBriefForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Alex Rivera"
-            className="min-h-[44px] w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+            className="min-h-[44px] w-full rounded-2xl border border-[var(--border-hairline)] bg-[#f9fbfb] px-4 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--ink-primary)] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div>
-          <label htmlFor="brief-email" className="mb-1.5 block text-sm font-medium text-slate-200">
+          <label
+            htmlFor="brief-email"
+            className="mb-1.5 block text-xs font-medium text-[var(--ink-secondary)]"
+          >
             Work email
           </label>
           <input
@@ -95,13 +101,13 @@ export function ProjectBriefForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="alex@company.com"
-            className="min-h-[44px] w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+            className="min-h-[44px] w-full rounded-2xl border border-[var(--border-hairline)] bg-[#f9fbfb] px-4 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--ink-primary)] focus:bg-white focus:outline-none"
           />
         </div>
       </div>
 
-      <fieldset className="mt-4">
-        <legend className="mb-2 block text-sm font-medium text-slate-200">
+      <fieldset className="mt-5">
+        <legend className="mb-2 block text-xs font-medium text-[var(--ink-secondary)]">
           What are we building?
         </legend>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -113,10 +119,10 @@ export function ProjectBriefForm() {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setScope(option)}
-                className={`min-h-[44px] rounded-lg border px-3.5 py-2 text-left text-xs font-medium transition-colors sm:text-sm ${
+                className={`min-h-[44px] rounded-2xl border px-4 py-2.5 text-left text-xs font-medium transition-all sm:text-sm ${
                   isSelected
-                    ? "border-blue-500 bg-blue-600/20 text-white"
-                    : "border-slate-700 bg-slate-950/60 text-slate-300 hover:border-slate-500"
+                    ? "border-[var(--ink-primary)] bg-[var(--ink-primary)] text-white shadow-xs"
+                    : "border-[var(--border-hairline)] bg-[#f9fbfb] text-[var(--ink-primary)] hover:bg-white"
                 }`}
               >
                 {option}
@@ -126,8 +132,11 @@ export function ProjectBriefForm() {
         </div>
       </fieldset>
 
-      <div className="mt-4">
-        <label htmlFor="brief-notes" className="mb-1.5 block text-sm font-medium text-slate-200">
+      <div className="mt-5">
+        <label
+          htmlFor="brief-notes"
+          className="mb-1.5 block text-xs font-medium text-[var(--ink-secondary)]"
+        >
           Current site or workflow bottleneck
         </label>
         <textarea
@@ -137,20 +146,20 @@ export function ProjectBriefForm() {
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder="Example: Our WordPress site is slow on mobile, and we miss 15+ inbound calls a week while on jobs."
-          className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-blue-500 focus:outline-none"
+          className="w-full rounded-2xl border border-[var(--border-hairline)] bg-[#f9fbfb] px-4 py-3 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:border-[var(--ink-primary)] focus:bg-white focus:outline-none"
         />
       </div>
 
       {error && (
-        <p role="alert" className="mt-3 text-sm font-medium text-rose-400">
+        <p role="alert" className="mt-3 text-sm font-medium text-rose-600">
           {error}
         </p>
       )}
 
-      <div className="mt-5 flex flex-wrap items-center gap-3">
+      <div className="mt-6 flex flex-wrap items-center gap-3">
         <button
           type="submit"
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[var(--ink-primary)] px-6 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
         >
           <PaperPlaneTilt size={16} weight="bold" aria-hidden="true" />
           Open email with brief
@@ -159,11 +168,11 @@ export function ProjectBriefForm() {
         <button
           type="button"
           onClick={handleCopyBrief}
-          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:bg-slate-700"
+          className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[var(--border-hairline)] bg-[#f9fbfb] px-5 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-white"
         >
           {copied ? (
             <>
-              <Check size={16} weight="bold" className="text-teal-400" aria-hidden="true" />
+              <Check size={16} weight="bold" className="text-[var(--accent-signal)]" aria-hidden="true" />
               Brief copied
             </>
           ) : (

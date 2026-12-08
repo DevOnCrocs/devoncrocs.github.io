@@ -1,40 +1,37 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-jakarta",
-  display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-geist",
   display: "swap",
   weight: ["400", "500", "600"],
 });
 
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+  weight: ["400", "500"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+  weight: ["400"],
+  style: ["normal", "italic"],
+});
+
 export const metadata: Metadata = {
-  title: "DevOnCrocs | AI-Forward Web Developer & Automation Studio",
+  title: "DevOnCrocs — Web Engineering & AI Automations (2008–Present)",
   description:
-    "18+ years of web craft (2008–Present): from Brand Identity and UI/UX to WordPress, Next.js, and practical AI automations including AI Voice Receptionists and Missed-Call Text-Back.",
-  keywords: [
-    "AI-Forward Web Developer",
-    "Next.js Developer",
-    "AI Voice Receptionist",
-    "Missed-Call Text-Back",
-    "Workflow Automation",
-    "UI/UX Designer",
-    "Brand Identity",
-    "WordPress",
-    "Vibe Coding",
-  ],
+    "Eighteen years moving from Brand Identity and UI/UX to WordPress, Next.js, and AI-assisted systems including AI Voice Receptionists and Missed-Call Text-Back.",
   openGraph: {
-    title: "DevOnCrocs | AI-Forward Web Developer & Automation Studio",
+    title: "DevOnCrocs — Web Engineering & AI Automations",
     description:
-      "Websites engineered for conversion and paired with 24/7 AI automations. Built on 18+ years of brand, UI/UX, and full-stack experience.",
+      "Websites engineered to convert, paired with 24/7 AI Voice Receptionists, Missed-Call Text-Back, and operational workflows.",
     type: "website",
   },
 };
@@ -45,10 +42,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${jetbrains.variable}`}>
-      <body className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] antialiased">
-        {children}
-      </body>
+    <html
+      lang="en"
+      className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+    >
+      <body className="min-h-screen antialiased">{children}</body>
     </html>
   );
 }
