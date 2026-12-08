@@ -15,6 +15,7 @@ import {
 import { Navbar } from "@/components/Navbar";
 import { BrandMark } from "@/components/BrandMark";
 import { AutomationWorkbench } from "@/components/AutomationWorkbench";
+import { FlyOverFilm } from "@/components/FlyOverFilm";
 import { ProjectBriefForm } from "@/components/ProjectBriefForm";
 import { BLUEPRINT_CASES, TIMELINE_ERAS } from "@/data/portfolio";
 
@@ -114,7 +115,7 @@ export default function HomePage() {
                 </div>
 
                 <div className="lg:col-span-6">
-                  <AutomationWorkbench />
+                  <FlyOverFilm compact />
                 </div>
               </div>
             </div>
@@ -331,6 +332,10 @@ export default function HomePage() {
                   </li>
                 </ul>
               </div>
+            </div>
+
+            <div className="mt-10">
+              <AutomationWorkbench />
             </div>
           </div>
         </section>

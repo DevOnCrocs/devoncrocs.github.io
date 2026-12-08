@@ -254,7 +254,11 @@ function createStudioTextures() {
   return { pageCanvas, mockupCanvas, tileCanvas, testCanvas };
 }
 
-export function FlyOverFilm() {
+interface FlyOverFilmProps {
+  compact?: boolean;
+}
+
+export function FlyOverFilm({ compact = false }: FlyOverFilmProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -547,18 +551,34 @@ export function FlyOverFilm() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="studio-hero-card overflow-hidden p-2 sm:p-3">
+    <div className={compact ? "space-y-3" : "space-y-6"}>
+      <div
+        className={
+          compact
+            ? "overflow-hidden rounded-[28px] border border-[var(--border-hairline)] bg-[#f5f7f9] p-1.5 shadow-[0_24px_60px_-18px_rgba(26,33,51,0.14)]"
+            : "studio-hero-card overflow-hidden p-2 sm:p-3"
+        }
+      >
         <canvas
           ref={canvasRef}
           width={WIDTH}
           height={HEIGHT}
-          className="aspect-[5/4] w-full rounded-[30px] bg-[#f5f7f9]"
+          className={
+            compact
+              ? "aspect-[5/4] w-full rounded-[22px] bg-[#f5f7f9]"
+              : "aspect-[5/4] w-full rounded-[30px] bg-[#f5f7f9]"
+          }
         />
       </div>
 
       {/* Deterministic Playback & Stills Controls */}
-      <div className="studio-card flex flex-col gap-4 p-5 sm:p-6">
+      <div
+        className={
+          compact
+            ? "flex flex-col gap-2.5 rounded-2xl border border-[var(--border-hairline)] bg-[#f9fbfb] px-4 py-3"
+            : "studio-card flex flex-col gap-4 p-5 sm:p-6"
+        }
+      >
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <button
