@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #f8f9fa;
-  --bg-surface: #ffffff;
+  --floor-center: #f9fbfb;
+  --floor-edge: #f2f3f6;
+  --surface-card: #ffffff;
   --ink-primary: #111318;
-  --ink-secondary: #525866;
-  --ink-muted: #717784;
-  --border-hairline: #e2e6ed;
+  --ink-secondary: #5c606b;
+  --ink-muted: #8b8b92;
+  --shadow-ink: #1a2133;
+  --border-hairline: rgba(26, 33, 51, 0.08);
   --accent-signal: #0f766e;
 }
 
@@ -18,7 +20,7 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-canvas);
+  background-color: var(--floor-edge);
   color: var(--ink-primary);
 }
 
@@ -37,7 +39,11 @@ html {
 }
 
 body {
-  background-color: var(--bg-canvas);
+  background: radial-gradient(
+    ellipse 85% 65% at 50% 18%,
+    var(--floor-center) 0%,
+    var(--floor-edge) 100%
+  );
   color: var(--ink-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -50,6 +56,33 @@ body {
 }
 
 ::selection {
-  background-color: rgba(17, 19, 24, 0.1);
+  background-color: rgba(26, 33, 51, 0.12);
   color: var(--ink-primary);
+}
+
+.studio-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 24px;
+  box-shadow:
+    0 24px 60px -18px rgba(26, 33, 51, 0.11),
+    0 4px 16px -4px rgba(26, 33, 51, 0.05);
+}
+
+.studio-hero-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 38px;
+  box-shadow:
+    0 32px 80px -20px rgba(26, 33, 51, 0.14),
+    0 8px 24px -6px rgba(26, 33, 51, 0.06);
+}
+
+.studio-chip {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 9999px;
+  box-shadow:
+    0 12px 28px -8px rgba(26, 33, 51, 0.12),
+    0 2px 8px -2px rgba(26, 33, 51, 0.05);
 }
