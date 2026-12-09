@@ -1,14 +1,22 @@
-import { CheckCircle, ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import {
+  Palette,
+  Layout,
+  Globe,
+  Lightning,
+  PhoneCall,
+  ChatTeardropText,
+  CheckCircle,
+  Code,
+  ArrowRight,
+} from "@phosphor-icons/react/dist/ssr";
 import { Navbar } from "@/components/Navbar";
-import { AutomationWorkbench } from "@/components/AutomationWorkbench";
-import { CaseShowcase } from "@/components/CaseShowcase";
+import { BrandMark } from "@/components/BrandMark";
 import { HeroMotion } from "@/components/HeroMotion";
 import { Footer } from "@/components/Footer";
 import { ProjectBriefForm } from "@/components/ProjectBriefForm";
 import { SERVICE_OFFERS, TIMELINE_ERAS } from "@/data/portfolio";
 
-const HERO_STATEMENT = ["One-man", "studio.", "Eighteen", "years", "of", "craft,"];
-const HERO_TAIL = ["automated", "to", "never", "miss."];
+const ERA_ICONS = [Palette, Layout, Globe, Lightning];
 
 export default function HomePage() {
   return (
@@ -17,116 +25,165 @@ export default function HomePage() {
 
       <HeroMotion>
         <main className="flex-1">
-          {/* Hero — Solo Principal Portfolio + Live System Stage */}
-          <section className="border-b border-[var(--border-hairline)] py-14 sm:py-20 lg:py-24">
-            <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-              <div className="lg:col-span-6">
-                <p
+          {/* Hero — Reverted wide centered studio floor layout */}
+          <section className="pt-12 pb-10 sm:pt-16 lg:pt-20">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              <div className="mx-auto max-w-4xl text-center">
+                <div
                   data-hero-fade
-                  className="font-mono text-xs font-medium tracking-wide text-[var(--ink-muted)]"
+                  data-layer="hero-badge"
+                  className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] shadow-[0_2px_10px_rgba(26,33,51,0.05)] ring-1 ring-[var(--border-hairline)]"
                 >
-                  SOLO DESIGNER &amp; AI-FORWARD DEVELOPER / 2008–PRESENT
-                </p>
+                  <BrandMark size={21} />
+                  <span className="font-mono text-[var(--ink-primary)]">2008–Present</span>
+                  <span>Brand, UI/UX, Web &amp; AI Systems</span>
+                </div>
 
                 <h1
-                  aria-label="One-man studio. Eighteen years of craft, automated to never miss."
-                  className="mt-4 text-4xl font-medium tracking-[-0.03em] text-[var(--ink-primary)] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.05]"
+                  data-hero-fade
+                  className="text-4xl font-medium tracking-[-0.03em] text-[var(--ink-primary)] sm:text-5xl lg:text-[4rem] lg:leading-[1.03]"
                 >
-                  <span aria-hidden="true" className="inline">
-                    {HERO_STATEMENT.map((word, idx) => (
-                      <span key={idx} data-hero-word className="mr-[0.26em] inline-block">
-                        {word}
-                      </span>
-                    ))}
-                    <span className="font-serif italic font-normal text-[var(--ink-muted)]">
-                      {HERO_TAIL.map((word, idx) => (
-                        <span key={idx} data-hero-word className="mr-[0.22em] inline-block">
-                          {word}
-                        </span>
-                      ))}
-                    </span>
+                  Eighteen years of craft,{" "}
+                  <span className="font-serif italic font-normal text-[var(--ink-muted)]">
+                    automated to never miss.
                   </span>
                 </h1>
 
                 <p
                   data-hero-fade
-                  className="mt-6 max-w-xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg"
+                  className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg"
                 >
                   Started in brand identity in 2008, evolved through UI/UX systems and custom
                   WordPress, and now shipping Next.js websites with AI-assisted engineering paired
                   with 24/7 AI Voice Receptionists and Missed-Call Text-Back.
                 </p>
 
-                <div data-hero-fade className="mt-8 flex flex-wrap items-center gap-4">
+                {/* Hero CTA + 4 small 32px logo tiles */}
+                <div
+                  data-hero-fade
+                  className="mt-8 flex flex-wrap items-center justify-center gap-4"
+                >
                   <a
+                    data-layer="hero-cta"
                     href="#contact"
-                    className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--ink-primary)] px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[var(--ink-primary)] px-6 py-3 text-sm font-medium text-white shadow-[0_10px_24px_rgba(26,33,51,0.18)] transition-transform duration-300 hover:-translate-y-0.5"
                   >
-                    Book a build sprint
+                    Start a project brief
                   </a>
-                  <a
-                    href="#work"
-                    className="inline-flex min-h-[44px] items-center gap-1.5 px-2 py-3 text-sm font-medium text-[var(--ink-primary)] underline-offset-4 hover:underline"
-                  >
-                    <span>Explore selected work</span>
-                    <ArrowRight size={15} weight="bold" aria-hidden="true" />
-                  </a>
+
+                  <div className="flex items-center gap-2" aria-label="Brand tile marks">
+                    {[1, 2, 3, 4].map((tile) => (
+                      <div
+                        key={tile}
+                        data-layer={`hero-tile-${tile}`}
+                        className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white shadow-[0_6px_14px_rgba(26,33,51,0.10)] ring-1 ring-[var(--border-hairline)] transition-transform duration-300 hover:-translate-y-1"
+                      >
+                        <BrandMark size={20} />
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
-                <dl
+                {/* Floating Hero Chips */}
+                <div
                   data-hero-fade
-                  className="mt-10 grid grid-cols-3 gap-6 border-t border-[var(--border-hairline)] pt-6"
+                  className="mt-6 flex flex-wrap items-center justify-center gap-2.5"
                 >
-                  <div>
-                    <dt className="text-xs text-[var(--ink-muted)]">Direct Principal</dt>
-                    <dd className="mt-1 font-mono text-sm font-medium text-[var(--ink-primary)]">
-                      Zero handoffs
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs text-[var(--ink-muted)]">Experience</dt>
-                    <dd className="mt-1 font-mono text-sm font-medium text-[var(--ink-primary)]">
-                      2008–Present
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="text-xs text-[var(--ink-muted)]">Core Stack</dt>
-                    <dd className="mt-1 font-mono text-sm font-medium text-[var(--ink-primary)]">
-                      Next.js + AI Ops
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-
-              <div data-hero-fade className="lg:col-span-6">
-                <AutomationWorkbench />
+                  <span
+                    data-layer="hero-chip-1"
+                    className="studio-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-transform duration-300 hover:-translate-y-0.5"
+                  >
+                    <PhoneCall
+                      size={14}
+                      weight="duotone"
+                      className="text-[var(--accent-signal)]"
+                      aria-hidden="true"
+                    />
+                    420ms AI Voice Receptionist
+                  </span>
+                  <span
+                    data-layer="hero-chip-2"
+                    className="studio-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-transform duration-300 hover:-translate-y-0.5"
+                  >
+                    <ChatTeardropText
+                      size={14}
+                      weight="duotone"
+                      className="text-[var(--accent-signal)]"
+                      aria-hidden="true"
+                    />
+                    11s Missed-Call Text-Back
+                  </span>
+                </div>
               </div>
             </div>
           </section>
 
-          {/* Selected Work / Portfolio Monograph */}
-          <section
-            id="work"
-            data-reveal-section
-            className="border-b border-[var(--border-hairline)] py-16 sm:py-24"
-          >
+          {/* 2008 - Present Timeline (Reverted 4-card grid) */}
+          <section id="experience" data-reveal-section className="py-14 sm:py-20">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-              <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-                <div className="max-w-2xl">
-                  <p className="font-mono text-xs font-medium text-[var(--ink-muted)]">
-                    SELECTED SYSTEMS
-                  </p>
-                  <h2 className="mt-2 text-3xl font-medium tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
-                    Representative architectures built to convert and capture.
-                  </h2>
-                </div>
-                <p className="max-w-sm text-sm text-[var(--ink-secondary)]">
-                  Select any engagement below to inspect the bottleneck, stack, and operational
-                  deliverables.
+              <div className="max-w-2xl">
+                <h2 className="text-3xl font-medium tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
+                  Built on eighteen years,{" "}
+                  <span className="font-serif italic font-normal text-[var(--ink-muted)]">
+                    not overnight prompts.
+                  </span>
+                </h2>
+                <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
+                  AI-assisted coding moves fast, but speed without visual hierarchy, UX structure,
+                  and clean architecture produces brittle websites. Each stage since 2008 feeds
+                  directly into what ships today.
                 </p>
               </div>
 
-              <CaseShowcase />
+              <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {TIMELINE_ERAS.map((era, index) => {
+                  const Icon = ERA_ICONS[index] ?? Code;
+                  return (
+                    <article
+                      key={era.period}
+                      data-layer={`era-card-${index + 1}`}
+                      className="studio-card flex flex-col justify-between p-6 transition-transform duration-300 hover:-translate-y-1.5"
+                    >
+                      <div>
+                        <div className="mb-4 flex items-center justify-between">
+                          <span className="font-mono text-xs font-medium text-[var(--ink-muted)]">
+                            {era.period}
+                          </span>
+                          <Icon
+                            size={20}
+                            weight="duotone"
+                            className="text-[var(--ink-primary)]"
+                            aria-hidden="true"
+                          />
+                        </div>
+                        <h3 className="text-base font-medium text-[var(--ink-primary)]">
+                          {era.role}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                          {era.summary}
+                        </p>
+                      </div>
+
+                      <ul className="mt-5 space-y-1.5 border-t border-[var(--border-hairline)] pt-4">
+                        {era.deliverables.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-center gap-2 text-xs font-medium text-[var(--ink-primary)]"
+                          >
+                            <CheckCircle
+                              size={14}
+                              weight="fill"
+                              className="shrink-0 text-[var(--accent-signal)]"
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  );
+                })}
+              </div>
             </div>
           </section>
 
@@ -191,57 +248,6 @@ export default function HomePage() {
                         <span>Scope this package</span>
                         <ArrowRight size={15} weight="bold" aria-hidden="true" />
                       </a>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* 2008 - Present Chronological Ledger */}
-          <section
-            id="experience"
-            data-reveal-section
-            className="border-b border-[var(--border-hairline)] py-16 sm:py-24"
-          >
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-              <div className="max-w-2xl">
-                <p className="font-mono text-xs font-medium text-[var(--ink-muted)]">
-                  THE 2008–PRESENT PATH
-                </p>
-                <h2 className="mt-2 text-3xl font-medium tracking-[-0.025em] text-[var(--ink-primary)] sm:text-4xl">
-                  Built on eighteen years, not overnight prompts.
-                </h2>
-                <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)]">
-                  AI-assisted coding moves fast, but speed without visual hierarchy, UX structure,
-                  and clean architecture produces brittle websites. Each stage since 2008 feeds
-                  directly into what ships today.
-                </p>
-              </div>
-
-              <div className="mt-10 divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
-                {TIMELINE_ERAS.map((era) => (
-                  <article
-                    key={era.period}
-                    className="grid gap-4 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-8"
-                  >
-                    <div className="sm:col-span-3">
-                      <span className="font-mono text-xs font-medium text-[var(--ink-muted)]">
-                        {era.period}
-                      </span>
-                    </div>
-                    <div className="sm:col-span-4">
-                      <h3 className="text-base font-medium text-[var(--ink-primary)]">
-                        {era.role}
-                      </h3>
-                    </div>
-                    <div className="sm:col-span-5">
-                      <p className="text-sm leading-relaxed text-[var(--ink-secondary)]">
-                        {era.summary}
-                      </p>
-                      <p className="mt-2 font-mono text-xs text-[var(--ink-muted)]">
-                        {era.deliverables.join(" / ")}
-                      </p>
                     </div>
                   </article>
                 ))}

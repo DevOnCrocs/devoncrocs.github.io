@@ -6,9 +6,8 @@ import { List, X } from "@phosphor-icons/react";
 import { BrandMark } from "./BrandMark";
 
 const NAV_LINKS = [
-  { href: "/#work", label: "Work" },
-  { href: "/#services", label: "Services" },
   { href: "/#experience", label: "2008–Present" },
+  { href: "/#services", label: "Services" },
   { href: "/#contact", label: "Start a project" },
 ];
 
