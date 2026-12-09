@@ -181,26 +181,15 @@ export function Footer() {
             <a href="#contact" className="hover:text-[var(--ink-primary)]">
               Contact
             </a>
+            <a
+              href="#"
+              aria-label="Back to top"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white text-[var(--ink-primary)] shadow-[0_4px_12px_rgba(26,33,51,0.08)] ring-1 ring-[var(--border-hairline)] transition-transform hover:-translate-y-0.5"
+            >
+              <ArrowUp size={15} weight="bold" aria-hidden="true" />
+            </a>
           </div>
         </div>
-      </div>
-
-      {/* Oversized Statement Banner */}
-      <div className="relative mx-auto max-w-6xl px-4 pt-2 sm:px-6 lg:px-8">
-        <p
-          aria-hidden="true"
-          className="select-none text-[clamp(2.5rem,9vw,7.25rem)] font-bold leading-[0.82] tracking-[-0.04em] text-[var(--ink-primary)]"
-        >
-          Let&apos;s create what&apos;s next.
-        </p>
-
-        <a
-          href="#"
-          aria-label="Back to top"
-          className="absolute right-4 bottom-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[var(--ink-primary)] shadow-[0_6px_18px_rgba(26,33,51,0.12)] ring-1 ring-[var(--border-hairline)] transition-transform hover:-translate-y-0.5 sm:right-6 lg:right-8"
-        >
-          <ArrowUp size={16} weight="bold" aria-hidden="true" />
-        </a>
       </div>
     </footer>
   );

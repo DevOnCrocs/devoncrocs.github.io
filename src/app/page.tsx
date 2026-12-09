@@ -14,7 +14,6 @@ import { Navbar } from "@/components/Navbar";
 import { BrandMark } from "@/components/BrandMark";
 import { AutomationWorkbench } from "@/components/AutomationWorkbench";
 import { CinemaSection } from "@/components/CinemaSection";
-import { FlyOverFilm } from "@/components/FlyOverFilm";
 import { Footer } from "@/components/Footer";
 import { ProjectBriefForm } from "@/components/ProjectBriefForm";
 import { BLUEPRINT_CASES, TIMELINE_ERAS } from "@/data/portfolio";
@@ -103,11 +102,6 @@ export default function HomePage() {
                   11s Missed-Call Text-Back
                 </span>
               </div>
-            </div>
-
-            {/* Wide, frameless, scroll-driven 3D video flyer at the bottom of the hero */}
-            <div className="mt-10 w-full">
-              <FlyOverFilm chromeless frameless scrollDriven />
             </div>
           </div>
         </CinemaSection>
