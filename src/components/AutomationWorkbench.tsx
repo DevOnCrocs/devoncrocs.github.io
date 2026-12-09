@@ -37,10 +37,7 @@ export function AutomationWorkbench() {
   }
 
   return (
-    <div
-      data-layer="hero-mockup"
-      className="studio-card overflow-hidden bg-white"
-    >
+    <div className="overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-5 py-3.5">
         <div className="flex items-center gap-2">
           <span

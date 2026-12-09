@@ -64,7 +64,7 @@ export function ProjectBriefForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="studio-card p-6 sm:p-8"
+      className="rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8"
     >
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
