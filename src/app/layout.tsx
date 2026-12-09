@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import "./globals.css";
 
 const geist = Geist({
@@ -25,11 +26,11 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "DevOnCrocs — Web Engineering & AI Automations (2008–Present)",
+  title: "DevOnCrocs — Solo Web Engineering & AI Automation Studio (2008–Present)",
   description:
-    "Eighteen years moving from Brand Identity and UI/UX to WordPress, Next.js, and AI-assisted systems including AI Voice Receptionists and Missed-Call Text-Back.",
+    "One-man studio with 18+ years moving from Brand Identity and UI/UX to WordPress, Next.js, and 24/7 AI Voice Receptionists & Missed-Call Text-Back.",
   openGraph: {
-    title: "DevOnCrocs — Web Engineering & AI Automations",
+    title: "DevOnCrocs — Solo Web Engineering & AI Automation Studio",
     description:
       "Websites engineered to convert, paired with 24/7 AI Voice Receptionists, Missed-Call Text-Back, and operational workflows.",
     type: "website",
@@ -46,7 +47,9 @@ export default function RootLayout({
       lang="en"
       className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
     >
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased">
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
+      </body>
     </html>
   );
 }

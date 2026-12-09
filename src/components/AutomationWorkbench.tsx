@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   PhoneCall,
   ChatTeardropText,
@@ -11,6 +11,10 @@ import {
 } from "@phosphor-icons/react";
 import { AUTOMATION_SCENARIOS, type AutomationScenario } from "@/data/portfolio";
 
+const SCENARIO_BY_ID = Object.fromEntries(
+  AUTOMATION_SCENARIOS.map((item) => [item.id, item])
+) as Record<AutomationScenario["id"], AutomationScenario>;
+
 const SCENARIO_ICONS: Record<AutomationScenario["id"], typeof PhoneCall> = {
   voice: PhoneCall,
   textback: ChatTeardropText,
@@ -20,27 +24,37 @@ const SCENARIO_ICONS: Record<AutomationScenario["id"], typeof PhoneCall> = {
 export function AutomationWorkbench() {
   const [activeId, setActiveId] = useState<AutomationScenario["id"]>("voice");
   const [visibleSteps, setVisibleSteps] = useState<number>(4);
+  const timersRef = useRef<number[]>([]);
 
-  const activeScenario =
-    AUTOMATION_SCENARIOS.find((item) => item.id === activeId) ?? AUTOMATION_SCENARIOS[0];
+  const activeScenario = SCENARIO_BY_ID[activeId] ?? AUTOMATION_SCENARIOS[0];
+
+  function clearReplayTimers() {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current = [];
+  }
+
+  useEffect(() => {
+    return () => clearReplayTimers();
+  }, []);
 
   function handleSelectScenario(id: AutomationScenario["id"]) {
+    clearReplayTimers();
     setActiveId(id);
     setVisibleSteps(4);
   }
 
   function handleReplay() {
+    clearReplayTimers();
     setVisibleSteps(1);
-    setTimeout(() => setVisibleSteps(2), 350);
-    setTimeout(() => setVisibleSteps(3), 750);
-    setTimeout(() => setVisibleSteps(4), 1150);
+    timersRef.current = [
+      window.setTimeout(() => setVisibleSteps(2), 350),
+      window.setTimeout(() => setVisibleSteps(3), 750),
+      window.setTimeout(() => setVisibleSteps(4), 1150),
+    ];
   }
 
   return (
-    <div
-      data-layer="hero-mockup"
-      className="studio-card overflow-hidden bg-white"
-    >
+    <div className="overflow-hidden rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-5 py-3.5">
         <div className="flex items-center gap-2">
           <span
@@ -48,13 +62,13 @@ export function AutomationWorkbench() {
             className="h-2 w-2 rounded-full bg-[var(--accent-signal)]"
           />
           <span className="font-mono text-xs font-medium text-[var(--ink-primary)]">
-            Live Automation Workbench
+            Interactive System Preview
           </span>
         </div>
         <button
           type="button"
           onClick={handleReplay}
-          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#f2f3f6] px-3 py-1 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:bg-slate-200/70"
+          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-1 text-xs font-medium text-[var(--ink-primary)] transition-colors hover:bg-slate-100"
         >
           <Play size={12} weight="fill" aria-hidden="true" />
           Replay
@@ -64,7 +78,7 @@ export function AutomationWorkbench() {
       <div
         role="tablist"
         aria-label="Select automation workflow preview"
-        className="grid grid-cols-3 gap-1 border-b border-[var(--border-hairline)] bg-[#f9fbfb] p-1.5"
+        className="grid grid-cols-3 gap-1 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)] p-1.5"
       >
         {AUTOMATION_SCENARIOS.map((scenario) => {
           const Icon = SCENARIO_ICONS[scenario.id];
@@ -76,9 +90,9 @@ export function AutomationWorkbench() {
               role="tab"
               aria-selected={isSelected}
               onClick={() => handleSelectScenario(scenario.id)}
-              className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-2xl px-2.5 py-2 text-xs font-medium transition-all sm:text-sm ${
+              className={`flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium transition-colors sm:text-sm ${
                 isSelected
-                  ? "bg-white text-[var(--ink-primary)] shadow-[0_4px_12px_rgba(26,33,51,0.08)] ring-1 ring-[var(--border-hairline)]"
+                  ? "bg-white text-[var(--ink-primary)] ring-1 ring-[var(--border-hairline)]"
                   : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
               }`}
             >
@@ -95,10 +109,13 @@ export function AutomationWorkbench() {
       </div>
 
       <div className="p-5">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#f9fbfb] px-3.5 py-2.5 text-xs ring-1 ring-[var(--border-hairline)]">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-xs">
           <div className="flex items-center gap-2 text-[var(--ink-primary)]">
-            <span className="rounded-full bg-white px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--ink-primary)] ring-1 ring-[var(--border-hairline)]">
+            <span className="font-mono font-medium text-[var(--accent-signal)]">
               {activeScenario.badge}
+            </span>
+            <span aria-hidden="true" className="text-[var(--ink-muted)]">
+              /
             </span>
             <span className="font-medium">{activeScenario.trigger}</span>
           </div>
@@ -120,10 +137,8 @@ export function AutomationWorkbench() {
             return (
               <li
                 key={`${activeScenario.id}-${idx}`}
-                className={`rounded-2xl px-4 py-3 text-sm ring-1 ${
-                  isSystem
-                    ? "bg-[#f9fbfb] ring-[var(--border-hairline)]"
-                    : "bg-white ring-[var(--border-hairline)]"
+                className={`rounded-xl border border-[var(--border-hairline)] px-4 py-3 text-sm ${
+                  isSystem ? "bg-[var(--bg-canvas)]" : "bg-white"
                 }`}
               >
                 <div className="mb-1 flex items-center justify-between gap-2">

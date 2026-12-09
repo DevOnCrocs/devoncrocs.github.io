@@ -19,13 +19,27 @@ export interface AutomationScenario {
   }[];
 }
 
-export interface BlueprintCase {
+export interface PortfolioCase {
+  id: string;
+  index: string;
   category: string;
   title: string;
+  clientType: string;
   problem: string;
   architecture: string;
+  deliverables: string[];
   stack: string[];
-  result: string;
+  outcome: string;
+}
+
+export interface ServiceOffer {
+  id: string;
+  tag: string;
+  title: string;
+  cadence: string;
+  summary: string;
+  included: string[];
+  bestFor: string;
 }
 
 export const TIMELINE_ERAS: TimelineEra[] = [
@@ -52,9 +66,9 @@ export const TIMELINE_ERAS: TimelineEra[] = [
   },
   {
     period: "2023 – Present",
-    role: "AI-Forward Web & Automation Developer",
+    role: "AI-Forward Web & Automation Principal",
     summary:
-      "Shipping Next.js applications with AI-assisted engineering (vibe coding) backed by 18 years of architecture, paired with 24/7 AI voice and SMS workflows.",
+      "Shipping Next.js applications with AI-assisted engineering backed by 18 years of architecture, paired with 24/7 AI voice and SMS workflows.",
     deliverables: ["Next.js & React apps", "AI Voice Receptionists", "Missed-Call Text-Back"],
   },
 ];
@@ -108,7 +122,7 @@ export const AUTOMATION_SCENARIOS: AutomationScenario[] = [
         actor: "SMS Engine",
         time: "00:11",
         message:
-          "Hey! Sorry we missed your call at Oakridge Dental. How can we help today? Reply here or grab a time: cal.link/oakridge",
+          "Hey! Sorry we missed your call. How can we help today? Reply here or grab a time directly on our calendar.",
       },
       {
         actor: "Lead",
@@ -154,35 +168,104 @@ export const AUTOMATION_SCENARIOS: AutomationScenario[] = [
   },
 ];
 
-export const BLUEPRINT_CASES: BlueprintCase[] = [
+export const PORTFOLIO_CASES: PortfolioCase[] = [
   {
-    category: "Web + Voice Automation",
-    title: "Service Business Lead Capture System",
+    id: "voice-web-system",
+    index: "01",
+    category: "Web + Voice AI",
+    title: "24/7 Inbound Call & Web Conversion Engine",
+    clientType: "Home Services & Field Trades",
     problem:
-      "After-hours calls were going to voicemail, and prospects were booking with the next listing on Google.",
+      "After-hours calls went straight to voicemail while field crews were on jobs, sending high-intent prospects to the next Google listing.",
     architecture:
-      "Built a fast Next.js service site connected to a 24/7 AI Voice Receptionist and Missed-Call Text-Back fallback.",
+      "Designed a conversion-first Next.js service site wired to a custom AI Voice Receptionist and a 12-second Missed-Call Text-Back fallback.",
+    deliverables: [
+      "Conversion copy & service landing architecture",
+      "24/7 AI Voice qualification & calendar booking",
+      "Automated Missed-Call Text-Back SMS recovery",
+    ],
     stack: ["Next.js", "Tailwind CSS", "Voice AI", "Twilio SMS", "Calendar API"],
-    result: "Every inbound call receives an immediate human-sounding answer or a 12-second SMS follow-up.",
+    outcome: "Every inbound call receives an immediate answer or an 11-second SMS follow-up.",
   },
   {
-    category: "Brand Identity to Production Web",
-    title: "Legacy WordPress to Static Next.js Migration",
+    id: "wp-to-nextjs",
+    index: "02",
+    category: "Brand Identity -> Next.js",
+    title: "Legacy WordPress to Static Edge Rebuild",
+    clientType: "B2B Consultancy & Solo Founders",
     problem:
-      "Bloated page-builder templates slowed mobile load times and hid the core offer below generic stock sections.",
+      "Bloated page-builder plugins slowed mobile load times and buried the core service offer beneath generic stock templates.",
     architecture:
-      "Refined the visual identity, restructured the information hierarchy, and shipped a clean static-exported Next.js build.",
-    stack: ["Brand System", "UI/UX", "Next.js Static Export", "GitHub Pages"],
-    result: "Sub-second static page delivery with zero plugin maintenance overhead.",
+      "Rebuilt the visual identity from typographic fundamentals, restructured the page hierarchy, and shipped a static-exported Next.js app.",
+    deliverables: [
+      "Refined brand mark, typography & color tokens",
+      "Accessible UI system with zero template bloat",
+      "GitHub Pages / Vercel static edge deployment",
+    ],
+    stack: ["Brand System", "UI/UX", "Next.js Static Export", "GSAP"],
+    outcome: "Sub-second static page delivery with zero plugin maintenance overhead.",
   },
   {
-    category: "Custom Ops Workflow",
-    title: "Automated Intake, Qualification & Follow-Up",
+    id: "ops-pipeline",
+    index: "03",
+    category: "AI Ops & CRM Automation",
+    title: "Unified Lead Intake, Qualification & Dispatch",
+    clientType: "Clinics & Appointment-Driven Teams",
     problem:
-      "Leads arriving from web forms, phone calls, and DMs sat in separate inboxes for hours before anyone replied.",
+      "Inquiries from web forms, missed phone calls, and direct messages sat in disconnected inboxes for hours before staff replied.",
     architecture:
-      "Unified all inbound channels into a single webhook pipeline that qualifies intent, updates the CRM, and triggers instant replies.",
-    stack: ["Webhooks", "TypeScript", "CRM Sync", "Automated SMS/Email"],
-    result: "Consistent sub-minute first response across web, voice, and text.",
+      "Consolidated all inbound channels into a single typed webhook pipeline that qualifies intent, updates the CRM, and triggers instant replies.",
+    deliverables: [
+      "Unified webhook intake & intent scoring",
+      "Automated CRM deal creation & tagging",
+      "Instant SMS + email booking handoff",
+    ],
+    stack: ["TypeScript", "Webhooks", "CRM Sync", "Automated SMS/Email"],
+    outcome: "Consistent sub-minute first response across web, voice, and text.",
+  },
+];
+
+export const SERVICE_OFFERS: ServiceOffer[] = [
+  {
+    id: "flagship-web",
+    tag: "01 / WEB ENGINEERING",
+    title: "Brand-Led Website & Next.js Build",
+    cadence: "2–3 week sprint",
+    summary:
+      "From positioning and visual identity to production Next.js or clean WordPress—built directly by one senior principal with zero agency handoffs.",
+    included: [
+      "Brand & UI/UX system tailored to your offer",
+      "Conversion copywriting & information architecture",
+      "Production Next.js or WordPress build you own 100%",
+    ],
+    bestFor: "Founders & service businesses replacing a slow or generic template site.",
+  },
+  {
+    id: "ai-revenue",
+    tag: "02 / AI AUTOMATIONS",
+    title: "AI Voice Receptionist & Missed-Call Text-Back",
+    cadence: "1–2 week setup",
+    summary:
+      "Practical voice and SMS automations that answer every inbound call, recover missed calls in seconds, and book qualified leads onto your calendar.",
+    included: [
+      "24/7 AI Voice Receptionist trained on your services",
+      "Instant Missed-Call Text-Back SMS recovery flow",
+      "Calendar + CRM sync with zero manual data entry",
+    ],
+    bestFor: "Teams losing leads while on jobs, in meetings, or after hours.",
+  },
+  {
+    id: "studio-partner",
+    tag: "03 / FULL SYSTEM",
+    title: "Complete Web + AI Growth Partner",
+    cadence: "End-to-end build",
+    summary:
+      "Your flagship website and automated lead-capture backend engineered together as one cohesive revenue system.",
+    included: [
+      "Everything in Brand-Led Web + AI Automations",
+      "Custom Lead-to-CRM qualification workflows",
+      "Ongoing iteration, tracking, and workflow tuning",
+    ],
+    bestFor: "Businesses ready to modernize both their front-end credibility and lead follow-up.",
   },
 ];
