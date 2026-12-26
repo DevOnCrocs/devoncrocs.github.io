@@ -9,7 +9,6 @@ import {
   Star,
 } from "@phosphor-icons/react/dist/ssr";
 import { Navbar } from "@/components/Navbar";
-import { ClientLogoCarousel } from "@/components/ClientLogoCarousel";
 import { HeroMotion } from "@/components/HeroMotion";
 import { Footer } from "@/components/Footer";
 import { ProjectBriefForm } from "@/components/ProjectBriefForm";
@@ -94,8 +93,6 @@ export default function HomePage() {
               </div>
             </div>
           </section>
-
-          <ClientLogoCarousel />
 
           {/* 2008 - Present Timeline (Reverted 4-card grid) */}
           <section id="experience" data-reveal-section className="py-14 sm:py-20">
