@@ -52,9 +52,9 @@ export default function HomePage() {
                   data-hero-fade
                   className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[var(--ink-secondary)] sm:text-lg"
                 >
-                  Started in brand identity in 2008, evolved through UI/UX systems and custom
-                  WordPress, and now shipping Next.js websites with AI-assisted engineering paired
-                  with 24/7 AI Voice Receptionists and Missed-Call Text-Back.
+                  I design your brand identity and UI/UX, build fast WordPress and Next.js
+                  websites, and wire 24/7 AI Voice Receptionists and Missed-Call Text-Back so your
+                  business captures every lead.
                 </p>
 
                 {/* Hero CTA + 5-Star Rating */}
