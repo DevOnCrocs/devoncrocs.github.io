@@ -29,16 +29,6 @@ export default function HomePage() {
           <section className="pt-12 pb-10 sm:pt-16 lg:pt-20">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="mx-auto max-w-4xl text-center">
-                <div
-                  data-hero-fade
-                  data-layer="hero-badge"
-                  className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] shadow-[0_2px_10px_rgba(26,33,51,0.05)] ring-1 ring-[var(--border-hairline)]"
-                >
-                  <BrandMark size={21} />
-                  <span className="font-mono text-[var(--ink-primary)]">2008–Present</span>
-                  <span>Brand, UI/UX, Web &amp; AI Systems</span>
-                </div>
-
                 <h1
                   data-hero-fade
                   className="text-4xl font-medium tracking-[-0.03em] text-[var(--ink-primary)] sm:text-5xl lg:text-[4rem] lg:leading-[1.03]"
