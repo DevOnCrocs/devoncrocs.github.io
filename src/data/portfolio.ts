@@ -44,31 +44,31 @@ export interface ServiceOffer {
 
 export const TIMELINE_ERAS: TimelineEra[] = [
   {
-    period: "2008 – 2012",
-    role: "Brand Identity Designer",
+    period: "",
+    role: "Brand Identity Design",
     summary:
-      "Started in visual communication: logo systems, typography, print collateral, and brand guidelines built to hold up across every medium.",
+      "Complete visual identity systems—logo marks, typography, print collateral, and brand guidelines built to stay sharp across every medium.",
     deliverables: ["Visual identity systems", "Typography & grid discipline", "Brand guidelines"],
   },
   {
-    period: "2013 – 2017",
-    role: "UI/UX Designer",
+    period: "",
+    role: "UI/UX Design",
     summary:
-      "Moved into digital product design, turning brand systems into wireframes, component libraries, and conversion-focused user flows.",
+      "Digital product design that turns your brand into clear wireframes, reusable component libraries, and conversion-focused user flows.",
     deliverables: ["Design systems", "User journey mapping", "Interactive prototypes"],
   },
   {
-    period: "2018 – 2022",
-    role: "WordPress & Web Developer",
+    period: "",
+    role: "WordPress & Web Development",
     summary:
-      "Built production websites for service businesses and growing teams, owning custom themes, technical SEO, and fast page loads.",
+      "Production websites engineered for service businesses and growing teams, with custom themes, technical SEO, and fast mobile page loads.",
     deliverables: ["Custom WordPress builds", "Conversion landing pages", "Core Web Vitals tuning"],
   },
   {
-    period: "2023 – Present",
-    role: "AI-Forward Web & Automation Principal",
+    period: "",
+    role: "Next.js & AI Automations",
     summary:
-      "Shipping Next.js applications with AI-assisted engineering backed by 18 years of architecture, paired with 24/7 AI voice and SMS workflows.",
+      "Modern Next.js applications built with AI-assisted engineering and 18 years of architecture, paired with 24/7 AI voice and SMS workflows.",
     deliverables: ["Next.js & React apps", "AI Voice Receptionists", "Missed-Call Text-Back"],
   },
 ];

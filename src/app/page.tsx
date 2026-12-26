@@ -116,15 +116,12 @@ export default function HomePage() {
                   const Icon = ERA_ICONS[index] ?? Code;
                   return (
                     <article
-                      key={era.period}
+                      key={era.role}
                       data-layer={`era-card-${index + 1}`}
                       className="studio-card flex flex-col justify-between p-6 transition-transform duration-300 hover:-translate-y-1.5"
                     >
                       <div>
-                        <div className="mb-4 flex items-center justify-between">
-                          <span className="font-mono text-xs font-medium text-[var(--ink-muted)]">
-                            {era.period}
-                          </span>
+                        <div className="mb-4 flex items-center justify-end">
                           <Icon
                             size={20}
                             weight="duotone"
@@ -183,24 +180,22 @@ export default function HomePage() {
                 </p>
               </div>
 
-              <div className="mt-12 grid gap-6 lg:grid-cols-3">
+              <div className="mt-12 flex flex-col gap-6">
                 {SERVICE_OFFERS.map((offer) => (
                   <article
                     key={offer.id}
-                    className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-7"
+                    className="flex flex-col justify-between gap-6 rounded-2xl border border-slate-800 bg-slate-900/60 p-7 sm:p-9 lg:flex-row lg:items-center lg:gap-10"
                   >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-medium text-teal-400">
-                          {offer.tag}
-                        </span>
-                        <span className="font-mono text-xs text-slate-400">{offer.cadence}</span>
-                      </div>
+                    <div className="lg:max-w-xl">
+                      <h3 className="text-xl font-medium text-white sm:text-2xl">{offer.title}</h3>
+                      <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                        {offer.summary}
+                      </p>
+                      <p className="mt-4 text-xs text-slate-400">{offer.bestFor}</p>
+                    </div>
 
-                      <h3 className="mt-3 text-xl font-medium text-white">{offer.title}</h3>
-                      <p className="mt-3 text-sm leading-relaxed text-slate-300">{offer.summary}</p>
-
-                      <ul className="mt-6 space-y-2.5 border-t border-slate-800 pt-5">
+                    <div className="flex flex-col justify-between gap-5 border-t border-slate-800 pt-5 lg:w-96 lg:shrink-0 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+                      <ul className="space-y-2.5">
                         {offer.included.map((item) => (
                           <li key={item} className="flex items-start gap-2.5 text-sm text-slate-200">
                             <CheckCircle
@@ -213,13 +208,10 @@ export default function HomePage() {
                           </li>
                         ))}
                       </ul>
-                    </div>
 
-                    <div className="mt-7 border-t border-slate-800 pt-5">
-                      <p className="text-xs text-slate-400">{offer.bestFor}</p>
                       <a
                         href="#contact"
-                        className="mt-4 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-opacity hover:opacity-90"
+                        className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-opacity hover:opacity-90"
                       >
                         <span>Scope this package</span>
                         <ArrowRight size={15} weight="bold" aria-hidden="true" />
