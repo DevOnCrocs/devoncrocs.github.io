@@ -3,14 +3,12 @@ import {
   Layout,
   Globe,
   Lightning,
-  PhoneCall,
-  ChatTeardropText,
   CheckCircle,
   Code,
   ArrowRight,
+  Star,
 } from "@phosphor-icons/react/dist/ssr";
 import { Navbar } from "@/components/Navbar";
-import { BrandMark } from "@/components/BrandMark";
 import { HeroMotion } from "@/components/HeroMotion";
 import { Footer } from "@/components/Footer";
 import { ProjectBriefForm } from "@/components/ProjectBriefForm";
@@ -29,6 +27,17 @@ export default function HomePage() {
           <section className="pt-12 pb-10 sm:pt-16 lg:pt-20">
             <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="mx-auto max-w-4xl text-center">
+                <p
+                  data-hero-fade
+                  className="mb-5 font-mono text-xs font-medium tracking-wide text-[var(--ink-secondary)]"
+                >
+                  <span className="text-[var(--ink-primary)]">2008–Present</span>{" "}
+                  <span aria-hidden="true" className="mx-1.5 text-[var(--ink-muted)]">
+                    /
+                  </span>{" "}
+                  <span>Brand, UI/UX, Web &amp; AI Systems</span>
+                </p>
+
                 <h1
                   data-hero-fade
                   className="text-4xl font-medium tracking-[-0.03em] text-[var(--ink-primary)] sm:text-5xl lg:text-[4rem] lg:leading-[1.03]"
@@ -48,10 +57,10 @@ export default function HomePage() {
                   with 24/7 AI Voice Receptionists and Missed-Call Text-Back.
                 </p>
 
-                {/* Hero CTA + 4 small 32px logo tiles */}
+                {/* Hero CTA + 5-Star Rating */}
                 <div
                   data-hero-fade
-                  className="mt-8 flex flex-wrap items-center justify-center gap-4"
+                  className="mt-8 flex flex-wrap items-center justify-center gap-5"
                 >
                   <a
                     data-layer="hero-cta"
@@ -61,48 +70,25 @@ export default function HomePage() {
                     Start a project brief
                   </a>
 
-                  <div className="flex items-center gap-2" aria-label="Brand tile marks">
-                    {[1, 2, 3, 4].map((tile) => (
-                      <div
-                        key={tile}
-                        data-layer={`hero-tile-${tile}`}
-                        className="flex h-8 w-8 items-center justify-center rounded-[10px] bg-white shadow-[0_6px_14px_rgba(26,33,51,0.10)] ring-1 ring-[var(--border-hairline)] transition-transform duration-300 hover:-translate-y-1"
-                      >
-                        <BrandMark size={20} />
-                      </div>
-                    ))}
+                  <div className="flex flex-col items-start text-left">
+                    <div className="flex items-center gap-1" aria-label="4.9 out of 5 stars">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <Star
+                          key={star}
+                          size={16}
+                          weight="fill"
+                          className="text-amber-500"
+                          aria-hidden="true"
+                        />
+                      ))}
+                    </div>
+                    <p className="mt-1 text-xs font-medium text-[var(--ink-primary)]">
+                      4.9/5.0 rating{" "}
+                      <span className="font-normal text-[var(--ink-secondary)]">
+                        — Satisfaction guaranteed
+                      </span>
+                    </p>
                   </div>
-                </div>
-
-                {/* Floating Hero Chips */}
-                <div
-                  data-hero-fade
-                  className="mt-6 flex flex-wrap items-center justify-center gap-2.5"
-                >
-                  <span
-                    data-layer="hero-chip-1"
-                    className="studio-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-transform duration-300 hover:-translate-y-0.5"
-                  >
-                    <PhoneCall
-                      size={14}
-                      weight="duotone"
-                      className="text-[var(--accent-signal)]"
-                      aria-hidden="true"
-                    />
-                    420ms AI Voice Receptionist
-                  </span>
-                  <span
-                    data-layer="hero-chip-2"
-                    className="studio-chip inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] transition-transform duration-300 hover:-translate-y-0.5"
-                  >
-                    <ChatTeardropText
-                      size={14}
-                      weight="duotone"
-                      className="text-[var(--accent-signal)]"
-                      aria-hidden="true"
-                    />
-                    11s Missed-Call Text-Back
-                  </span>
                 </div>
               </div>
             </div>
