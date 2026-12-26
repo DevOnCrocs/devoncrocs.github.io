@@ -83,3 +83,25 @@ body {
     0 12px 28px -8px rgba(26, 33, 51, 0.12),
     0 2px 8px -2px rgba(26, 33, 51, 0.05);
 }
+
+@keyframes logo-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.logo-marquee-track {
+  animation: logo-marquee 26s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+}
