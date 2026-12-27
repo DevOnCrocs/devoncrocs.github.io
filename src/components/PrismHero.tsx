@@ -5,19 +5,21 @@ import * as THREE from "three";
 import { Star } from "@phosphor-icons/react";
 
 const UNIT_SIDE = 0.57;
-const DEPTH_RATIO = 0.3 / UNIT_SIDE;
-const FILLET_RATIO = 0.008 / UNIT_SIDE;
+const DEPTH_RATIO = 0.42 / UNIT_SIDE;
+const FILLET_RATIO = 0.014 / UNIT_SIDE;
 const CORNER_SEGMENTS = 4;
 const BEVEL_SEGMENTS = 4;
 const EDGE_SEGMENTS = 16;
 const CAMERA_FOV = 48;
-const CAMERA_ORBIT_DEG = 3.5;
+const BASE_YAW_DEG = 20;
+const BASE_PITCH_DEG = 12;
+const CAMERA_ORBIT_DEG = 18;
 const CAMERA_ORBIT_LERP = 0.08;
 const LAMP_AIM_LERP = 0.12;
 const INCIDENCE = { top: -35, mid: 60, bottom: 75 };
-const GLASS = { ior: 1.645, absorption: [1, 1, 0.54] as const, reflectionStrength: 2.14, exposure: 2.3 };
-const AUTO_POINTER_PERIOD = 18;
-const AUTO_POINTER_RADIUS = 0.34;
+const GLASS = { ior: 1.645, absorption: [1, 1, 0.54] as const, reflectionStrength: 2.35, exposure: 2.4 };
+const AUTO_POINTER_PERIOD = 14;
+const AUTO_POINTER_RADIUS = 0.65;
 const CAUCHY_A = 1.2;
 const CAUCHY_B = 0.1;
 const N = 72;
@@ -551,8 +553,8 @@ export function PrismHero() {
     function updateCamera() {
       if (!renderer || !camera || !frontMat) return;
       const D = H / 2 / Math.tan(rad(CAMERA_FOV / 2));
-      const yaw = rad(orbit[0] * CAMERA_ORBIT_DEG);
-      const pitch = rad(-orbit[1] * CAMERA_ORBIT_DEG);
+      const yaw = rad(BASE_YAW_DEG + orbit[0] * CAMERA_ORBIT_DEG);
+      const pitch = rad(BASE_PITCH_DEG - orbit[1] * CAMERA_ORBIT_DEG);
       camera.position.set(
         Math.sin(yaw) * Math.cos(pitch) * D,
         Math.sin(pitch) * D,
