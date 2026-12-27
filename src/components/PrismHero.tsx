@@ -1082,9 +1082,9 @@ export function PrismHero() {
             data-hero-fade
             className="pointer-events-auto mt-6 max-w-lg text-base leading-relaxed text-[#a1a1a1] sm:text-lg"
           >
-            I design your brand identity and UI/UX, build fast WordPress and Next.js websites, and
-            wire 24/7 AI Voice Receptionists and Missed-Call Text-Back so your business captures
-            every lead.
+            We design your brand identity and UI/UX, build fast CRM and Next.js websites, custom
+            web development, and sales funnels, and wire 24/7 AI Voice Receptionists and
+            Missed-Call Text-Back so your business captures every lead.
           </p>
 
           <div
