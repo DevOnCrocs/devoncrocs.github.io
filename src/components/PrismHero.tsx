@@ -1061,7 +1061,9 @@ export function PrismHero() {
             data-hero-fade
             className="pointer-events-auto mb-4 font-mono text-xs font-medium tracking-wide text-white"
           >
-            Est. in 2008–Present: Best service provider in Brand, UI/UX, Web &amp; AI Systems
+            Est. in 2008–Present: Best service provider in Brand, UI/UX,
+            <br />
+            Web &amp; AI Systems
           </p>
 
           <h1
