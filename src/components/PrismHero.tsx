@@ -1059,13 +1059,9 @@ export function PrismHero() {
         >
           <p
             data-hero-fade
-            className="pointer-events-auto mb-4 font-mono text-xs font-medium tracking-wide text-[#a1a1a1]"
+            className="pointer-events-auto mb-4 font-mono text-xs font-medium tracking-wide text-white"
           >
-            <span className="text-[#ededed]">Est. in 2008–Present</span>{" "}
-            <span aria-hidden="true" className="mx-1.5 text-[#6e6e73]">
-              /
-            </span>{" "}
-            <span>Best service provider in Brand, UI/UX, Web &amp; AI Systems</span>
+            Est. in 2008–Present: Best service provider in Brand, UI/UX, Web &amp; AI Systems
           </p>
 
           <h1
@@ -1080,7 +1076,7 @@ export function PrismHero() {
 
           <p
             data-hero-fade
-            className="pointer-events-auto mt-6 max-w-lg text-base leading-relaxed text-[#a1a1a1] sm:text-lg"
+            className="pointer-events-auto mt-6 max-w-lg text-base leading-relaxed text-white sm:text-lg"
           >
             We design your brand identity and UI/UX, build fast CRM and Next.js websites, custom
             web development, and sales funnels, and wire 24/7 AI Voice Receptionists and
