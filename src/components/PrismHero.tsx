@@ -1061,11 +1061,11 @@ export function PrismHero() {
             data-hero-fade
             className="pointer-events-auto mb-4 font-mono text-xs font-medium tracking-wide text-[#a1a1a1]"
           >
-            <span className="text-[#ededed]">2008–Present</span>{" "}
+            <span className="text-[#ededed]">Est. in 2008–Present</span>{" "}
             <span aria-hidden="true" className="mx-1.5 text-[#6e6e73]">
               /
             </span>{" "}
-            <span>Brand, UI/UX, Web &amp; AI Systems</span>
+            <span>Best service provider in Brand, UI/UX, Web &amp; AI Systems</span>
           </p>
 
           <h1
