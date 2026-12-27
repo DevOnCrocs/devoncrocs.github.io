@@ -1055,7 +1055,7 @@ export function PrismHero() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div
           ref={copyRef}
-          className="pointer-events-none relative z-10 flex min-h-[calc(100svh-64px)] max-w-[580px] flex-col justify-center py-14 max-[820px]:min-h-0 max-[820px]:max-w-full max-[820px]:justify-start max-[820px]:pt-10 max-[820px]:pb-0"
+          className="pointer-events-none relative z-10 flex min-h-[100svh] max-w-[580px] flex-col justify-center pt-20 pb-14 max-[820px]:min-h-0 max-[820px]:max-w-full max-[820px]:justify-start max-[820px]:pt-24 max-[820px]:pb-0"
         >
           <p
             data-hero-fade
